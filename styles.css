@@ -1,0 +1,418 @@
+/* ===== 기본 ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0f0820;
+  color: #e8d5ff;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 12px 12px 32px;
+}
+
+.container { width: 100%; max-width: 460px; }
+
+/* ===== 로고 헤더 ===== */
+.logo-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0 12px;
+}
+
+.logo-img {
+  max-width: 96px;   /* 192px × 0.5 = 50% 축소 */
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-tagline {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #c9a0ff;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* ===== 상태바 ===== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1e0f38;
+  border: 1px solid #3d2060;
+  border-radius: 14px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+}
+
+/* 단계 배지 */
+.stage-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.stage-badge.stage1 {
+  background: #1a1050;
+  color: #90b0ff;
+  border: 1.5px solid #90b0ff;
+}
+.stage-badge.stage2 {
+  background: #2a1800;
+  color: #f0c040;
+  border: 1.5px solid #f0c040;
+}
+.stage-badge.stage3 {
+  background: #2a0010;
+  color: #ff9090;
+  border: 1.5px solid #ff6060;
+}
+.stage-badge.stage4 {
+  background: #001a2a;
+  color: #60d0ff;
+  border: 1.5px solid #40b0e0;
+}
+
+/* 문제·점수 그룹 */
+.status-items {
+  display: flex;
+  gap: 12px;
+  flex: 1;
+  justify-content: center;
+}
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.status-label {
+  font-size: 0.58rem;
+  color: #9070c0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.status-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #e8d5ff;
+  line-height: 1.2;
+}
+
+/* 진행 중 / 종료 배지 */
+.progress-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.progress-badge.ongoing {
+  background: #3a2000;
+  color: #f0b030;
+  border: 1.5px solid #f0b030;
+}
+.progress-badge.ended {
+  background: #0e2e0e;
+  color: #50d060;
+  border: 1.5px solid #50d060;
+}
+
+/* ===== 타이머 바 ===== */
+.timer-wrap {
+  position: relative;
+  width: 100%;
+  height: 26px;
+  background: #1a0d2e;
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 1px solid #3d2060;
+}
+.timer-fill {
+  height: 100%;
+  border-radius: 13px;
+  width: 100%;
+  background: #50c878;
+  transition: width 0.9s linear, background 0.4s;
+}
+.timer-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+
+/* ===== 실패 화면 ===== */
+#failure-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px 20px;
+  min-height: 420px;
+  text-align: center;
+}
+.fail-emoji { font-size: 4.5rem; }
+.fail-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #ff6060;
+  letter-spacing: 1px;
+}
+.fail-desc {
+  font-size: 0.95rem;
+  color: #c9a0ff;
+  line-height: 1.7;
+}
+
+/* ===== 질문 안내 ===== */
+.question-prompt {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #a080d0;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+/* ===== 카드 영역 ===== */
+.card-wrapper { text-align: center; margin-bottom: 8px; }
+
+.card-name {
+  font-size: 0.82rem;
+  color: #c0a0e0;
+  min-height: 1.3em;
+  margin-bottom: 7px;
+}
+
+.card-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #6030a0;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 24px rgba(150, 80, 255, 0.35);
+  background: #1a0d30;
+  width: min(185px, 54vw);
+  height: min(306px, calc(54vw * 1.655));
+}
+.card-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.card-fallback {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 피드백 ===== */
+.feedback {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 1.5em;
+  margin-bottom: 8px;
+}
+.feedback.correct { color: #50dd80; }
+.feedback.wrong   { color: #ff6060; }
+
+/* ===== 선택지 버튼 ===== */
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.opt-btn {
+  background: #2a1550;
+  color: #e8d5ff;
+  border: 2px solid #5030a0;
+  border-radius: 12px;
+  padding: 13px 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 54px;
+  transition: background 0.12s, border-color 0.12s, transform 0.1s;
+  word-break: keep-all;
+  line-height: 1.3;
+}
+.opt-btn:hover:not(:disabled) {
+  background: #3d2070;
+  border-color: #8060d0;
+  transform: scale(1.03);
+}
+.opt-btn:active:not(:disabled) { transform: scale(0.97); }
+.opt-btn:disabled { cursor: not-allowed; }
+.opt-btn.correct {
+  background: #0d4a1e;
+  border-color: #30c060;
+  color: #80ffaa;
+}
+.opt-btn.wrong {
+  background: #4a0d0d;
+  border-color: #c03030;
+  color: #ff9090;
+}
+/* 3단계: 이 카드의 실제 키워드 (함정) */
+.opt-btn.trap {
+  background: #2a1800;
+  border-color: #f0a030;
+  color: #f0d060;
+}
+
+/* ===== 전환 화면 ===== */
+#transition-screen {
+  text-align: center;
+  padding: 40px 20px 56px;
+  animation: fadeIn 0.4s ease;
+}
+
+.trans-stage-label {
+  display: inline-block;
+  background: #1a1050;
+  color: #90b0ff;
+  border: 1.5px solid #90b0ff;
+  border-radius: 20px;
+  padding: 6px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.trans-title {
+  font-size: 2rem;
+  color: #c9a0ff;
+  margin-bottom: 28px;
+  letter-spacing: 1px;
+}
+
+.trans-score {
+  font-size: 1.3rem;
+  color: #e8d5ff;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.trans-score .highlight {
+  display: block;
+  font-size: 5rem;
+  font-weight: 900;
+  color: #f0d060;
+  line-height: 1.1;
+  text-shadow: 0 0 20px rgba(240, 208, 96, 0.5);
+}
+
+.trans-score-unit {
+  font-size: 1.4rem;
+  color: #c9a0ff;
+  font-weight: 700;
+}
+
+.trans-desc {
+  font-size: 1.1rem;
+  color: #c0a0e0;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.next-btn {
+  background: #1a1050;
+  color: #90c0ff;
+  border: 2px solid #5060c0;
+  border-radius: 14px;
+  padding: 18px 44px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+  letter-spacing: 0.5px;
+}
+.next-btn:hover  { background: #2a2070; transform: scale(1.04); }
+.next-btn:active { transform: scale(0.97); }
+
+/* ===== 결과 화면 ===== */
+#result-screen {
+  text-align: center;
+  padding: 40px 16px;
+  animation: fadeIn 0.4s ease;
+}
+.result-emoji  { font-size: 4.5rem; margin-bottom: 12px; }
+.result-title  { font-size: 1.6rem; color: #c9a0ff; margin-bottom: 20px; }
+
+.result-stage-box {
+  background: #1e0f38;
+  border: 1px solid #3d2060;
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.result-stage-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.stage-label-small {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.stage1-color { background: #1a1050; color: #90b0ff; border: 1px solid #90b0ff; }
+.stage2-color { background: #2a1800; color: #f0c040; border: 1px solid #f0c040; }
+.stage3-color { background: #2a0010; color: #ff9090; border: 1px solid #ff6060; }
+.stage4-color { background: #001a2a; color: #60d0ff; border: 1px solid #40b0e0; }
+
+.result-stage-score { font-size: 1rem; color: #e8d5ff; }
+
+.highlight {
+  font-size: 1.5rem;
+  color: #f0d060;
+  font-weight: 800;
+}
+.result-message {
+  font-size: 1rem;
+  color: #c0a0e0;
+  margin-bottom: 28px;
+}
+.restart-btn {
+  background: #5030a0;
+  color: #e8d5ff;
+  border: 2px solid #8060d0;
+  border-radius: 14px;
+  padding: 15px 34px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+}
+.restart-btn:hover  { background: #6a40c0; transform: scale(1.04); }
+.restart-btn:active { transform: scale(0.97); }
+
+/* ===== 애니메이션 ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hidden { display: none !important; }

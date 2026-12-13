@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TARE 타레 — 타로 카드 학습 게임</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== 항상 보이는 로고 헤더 ===== -->
+    <header class="logo-header">
+      <img src="logo.png" alt="TARE 타레 로고" class="logo-img">
+      <div class="logo-tagline">타레 타로 카드 학습 게임</div>
+    </header>
+
+    <!-- ===== 게임 화면 ===== -->
+    <div id="game-screen">
+
+      <!-- 상태바 -->
+      <div class="status-bar">
+        <div class="stage-badge stage1" id="stage-badge">STEP 1</div>
+        <div class="status-items">
+          <div class="status-item">
+            <span class="status-label">문제</span>
+            <span class="status-value" id="q-number">1 / 22</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">점수</span>
+            <span class="status-value" id="score">0</span>
+          </div>
+        </div>
+        <div class="progress-badge ongoing" id="progress-badge">진행 중</div>
+      </div>
+
+      <!-- 타이머 바 -->
+      <div class="timer-wrap">
+        <div class="timer-fill" id="timer-fill"></div>
+        <span class="timer-text" id="timer-text">66s</span>
+      </div>
+
+      <!-- 질문 안내 -->
+      <div class="question-prompt" id="question-prompt">이 카드의 이름을 고르세요</div>
+
+      <!-- 카드 영역 -->
+      <div class="card-wrapper">
+        <div class="card-name" id="card-name"></div>
+        <div class="card-frame">
+          <img id="card-img" src="" alt="타로 카드"
+               onerror="this.style.display='none'; document.getElementById('card-fallback').style.display='flex'">
+          <div id="card-fallback" class="card-fallback">🃏</div>
+        </div>
+      </div>
+
+      <!-- 피드백 -->
+      <div class="feedback" id="feedback">&nbsp;</div>
+
+      <!-- 선택지 버튼 (2×2) -->
+      <div class="options-grid">
+        <button class="opt-btn" id="btn-0"></button>
+        <button class="opt-btn" id="btn-1"></button>
+        <button class="opt-btn" id="btn-2"></button>
+        <button class="opt-btn" id="btn-3"></button>
+      </div>
+    </div>
+
+    <!-- ===== 실패 화면 ===== -->
+    <div id="failure-screen" class="hidden">
+      <div class="fail-emoji">⏰</div>
+      <h2 class="fail-title" id="fail-title">STEP 1 실패!</h2>
+      <p class="fail-desc" id="fail-desc">66초 안에 22문제를 완료하지 못했어요.</p>
+      <button id="fail-restart-btn" class="next-btn">🔄 처음부터 다시하기</button>
+    </div>
+
+    <!-- ===== 단계 전환 화면 (동적 업데이트) ===== -->
+    <div id="transition-screen" class="hidden">
+      <div class="trans-stage-label" id="trans-stage-label">STEP 1 완료!</div>
+      <h2 class="trans-title" id="trans-title">카드 이름 맞추기</h2>
+      <div class="trans-score">
+        <span id="trans-total">22</span>문제 중<br>
+        <span id="trans-score-num" class="highlight">0</span>
+        <span class="trans-score-unit">개 정답</span>
+      </div>
+      <p class="trans-desc" id="trans-desc">이제 각 카드의 <strong>키워드</strong>를 맞춰볼까요?</p>
+      <button id="next-stage-btn" class="next-btn">STEP 2 시작 →</button>
+    </div>
+
+    <!-- ===== 최종 결과 화면 ===== -->
+    <div id="result-screen" class="hidden">
+      <div class="result-emoji" id="result-emoji"></div>
+      <h2 class="result-title">게임 종료!</h2>
+
+      <div class="result-stage-box">
+        <div class="result-stage-row">
+          <span class="stage-label-small stage1-color">STEP 1 카드 이름</span>
+          <span class="result-stage-score">22문제 중 <strong id="final-score1">0</strong>개 정답</span>
+        </div>
+        <div class="result-stage-row">
+          <span class="stage-label-small stage2-color">STEP 2 키워드 맞추기</span>
+          <span class="result-stage-score">15문제 중 <strong id="final-score2">0</strong>개 정답</span>
+        </div>
+        <div class="result-stage-row">
+          <span class="stage-label-small stage3-color">STEP 3 카드 번호</span>
+          <span class="result-stage-score">15문제 중 <strong id="final-score3">0</strong>개 정답</span>
+        </div>
+        <div class="result-stage-row">
+          <span class="stage-label-small stage4-color">STEP 4 가짜 키워드</span>
+          <span class="result-stage-score">15문제 중 <strong id="final-score4" class="highlight">0</strong>개 정답</span>
+        </div>
+      </div>
+
+      <div class="result-message" id="result-message"></div>
+      <button id="restart-btn" class="restart-btn">🔄 다시하기</button>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
