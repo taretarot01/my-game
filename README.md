@@ -1,3 +1,5 @@
+https://taretarot01.github.io/my-game/
+
 # TARE 타레 — 타로 카드 학습 게임
 
 메이저 아르카나 22장을 4단계 퀴즈로 익히는 웹 기반 학습 게임입니다.  
